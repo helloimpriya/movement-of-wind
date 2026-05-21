@@ -614,4 +614,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
+
+    const subtitle =
+  document.querySelector('.game-subtitle');
+
+subtitle.addEventListener('mouseenter', () => {
+
+  speakQuestion();
+
+});
+
+    
+
 });
