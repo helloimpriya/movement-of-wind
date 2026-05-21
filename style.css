@@ -1,0 +1,1330 @@
+/* ============================================
+   FARM FRIENDS – style.css
+   Bright, kid-friendly, fully responsive
+   ============================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --sky-top: #a8edff;
+  --sky-bot: #d4f5ff;
+  --green-dark: #3a9e2a;
+  --green-mid: #5ec44e;
+  --yellow: #ffd93d;
+  --orange: #ff9800;
+  --pink: #ff6bb5;
+  --purple: #9b59b6;
+  --red: #e84040;
+  --white: #ffffff;
+  --card-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  --radius-card: 20px;
+  --radius-btn: 40px;
+  --font-main: "Baloo 2", "Nunito", cursive;
+}
+
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-main);
+
+  position: relative;
+
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* BLURRED BACKGROUND IMAGE */
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background-image: url("image/coast-landscape-digital-art.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  filter: blur(8px);
+
+  transform: scale(1.05);
+
+  z-index: -1;
+}
+
+/* ---------- Header ---------- */
+.game-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 18px 20px 10px;
+  text-align: center;
+  flex-wrap: wrap;
+}
+
+.game-title {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 800;
+  color: var(--red);
+  text-shadow:
+    3px 3px 0 #ffd93d,
+    5px 5px 0 rgba(0, 0, 0, 0.12);
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.game-subtitle {
+
+  cursor: pointer;
+transition: 0.2s;
+
+  display: inline-block;
+
+  max-width: 820px;
+
+  padding: 12px 24px;
+
+  background: rgba(255,255,255,0.22);
+
+  border: 2px solid rgba(255,255,255,0.35);
+
+  border-radius: 20px;
+
+  backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.15);
+
+  font-size: clamp(1rem, 2vw, 1.25rem);
+
+  font-weight: 700;
+
+  color: #2c5f2e;
+
+  margin-top: 8px;
+
+  line-height: 1.4;
+
+  text-align: center;
+}
+
+.header-stars {
+  font-size: 2rem;
+  animation: spinStar 3s linear infinite;
+}
+@keyframes spinStar {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.3);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+/* ---------- Score Bar ---------- */
+.score-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 20px;
+}
+
+.score-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--orange), #ff6b35);
+  border-radius: var(--radius-btn);
+  padding: 7px 18px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  /* border: 2.5px solid var(--yellow); */
+}
+.score-icon {
+  font-size: 1.2rem;
+}
+
+.reset-btn {
+  background: linear-gradient(135deg, var(--orange), #ff6b35);
+  color: white;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 9px 22px;
+  font-size: 1rem;
+  font-weight: 800;
+  font-family: var(--font-main);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 140, 0, 0.35);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.reset-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 140, 0, 0.45);
+}
+.reset-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(255, 140, 0, 0.3);
+}
+
+/* ---------- Options Tray ---------- */
+.options-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+/* ---------- Drag Items ---------- */
+.drag-item {
+  background: linear-gradient(135deg, #fff 0%, #f0fffe 100%);
+  border: 3.5px solid var(--yellow);
+  border-radius: var(--radius-card);
+
+  width: 170px;
+  height: 58px;
+  padding: 0 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: clamp(1rem, 2.8vw, 1.25rem);
+  font-weight: 800;
+  color: #333;
+  cursor: grab;
+  box-shadow: var(--card-shadow);
+  white-space: nowrap;
+
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    border-color 0.15s;
+
+  position: relative;
+  text-align: center;
+  touch-action: none;
+  will-change: transform;
+}
+
+.drag-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), transparent);
+  pointer-events: none;
+}
+
+.drag-item:hover:not(.locked):not(.dragging-active) {
+  transform: translateY(-4px) rotate(-2deg);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  border-color: var(--orange);
+}
+
+.drag-item:active:not(.locked) {
+  cursor: grabbing;
+}
+
+.drag-item.dragging-active {
+  opacity: 0.85;
+  transform: scale(1.08) rotate(3deg);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+  z-index: 9999;
+  cursor: grabbing;
+  border-color: var(--pink);
+}
+
+.drag-item.locked {
+  cursor: default;
+  pointer-events: none;
+  border-color: #4caf50;
+  background: linear-gradient(135deg, #e8fff0, #c8ffd8);
+  color: #1a6b2a;
+  opacity: 1;
+}
+
+/* ---------- Ghost clone while dragging ---------- */
+.drag-clone {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform-origin: center center;
+}
+
+/* ---------- SVG Wrapper ---------- */
+.game-board {
+  padding: 0 12px 16px;
+}
+
+.svg-wrapper {
+  max-width: 1700px;
+  margin: 0 auto;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+
+  flex-wrap: nowrap;
+
+  border-radius: 24px;
+  padding: 20px;
+
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.16),
+    0 0 0 4px var(--yellow),
+    0 0 0 7px white;
+}
+
+/* BOTH SVG IMAGES */
+.main-svg {
+  width: 60%;
+  max-width: 850px;
+  height: auto;
+
+  border-radius: 20px;
+
+}
+
+/* ---------- Drop Zones (SVG rects) ---------- */
+.dropzone {
+  cursor: default;
+  transition:
+    fill 0.2s,
+    stroke 0.2s;
+}
+
+.dropzone.drag-over {
+  fill: rgba(255, 217, 61, 0.35) !important;
+  stroke: var(--orange) !important;
+  stroke-width: 4 !important;
+}
+
+.dropzone.correct {
+  fill: rgba(72, 200, 100, 0.3) !important;
+  stroke: #3cb060 !important;
+  stroke-dasharray: none !important;
+  stroke-width: 3.5 !important;
+}
+
+.dropzone.wrong {
+  animation: shakeZone 0.45s ease;
+}
+
+/* ---------- Zone hint text ---------- */
+.zone-hint {
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+/* ---------- Animations ---------- */
+
+/* Bounce when correct */
+@keyframes bounceIn {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.93);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.drag-item.snap-anim {
+  animation: bounceIn 0.45s cubic-bezier(0.22, 0.68, 0, 1.4) forwards;
+}
+
+/* Shake dropzone on wrong */
+@keyframes shakeZone {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-6px);
+  }
+  36% {
+    transform: translateX(6px);
+  }
+  54% {
+    transform: translateX(-5px);
+  }
+  72% {
+    transform: translateX(5px);
+  }
+  88% {
+    transform: translateX(-3px);
+  }
+}
+
+/* Snap-back for wrong drag */
+@keyframes snapBack {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Star burst on correct */
+.starburst {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  font-size: 2rem;
+  animation: burst 0.7s ease-out forwards;
+}
+@keyframes burst {
+  0% {
+    transform: scale(0) translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1.4) translateY(-40px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0) translateY(-70px);
+    opacity: 0;
+  }
+}
+
+/* ---------- Win Overlay ---------- */
+.win-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+  backdrop-filter: blur(4px);
+}
+
+.win-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.win-card {
+  background: linear-gradient(135deg, #fff9e6 0%, #fff 100%);
+  border-radius: 28px;
+  padding: 44px 40px 36px;
+  text-align: center;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.3),
+    0 0 0 5px var(--yellow),
+    0 0 0 9px white;
+  max-width: 420px;
+  width: 90%;
+  animation: winPop 0.5s cubic-bezier(0.22, 0.68, 0, 1.4) forwards;
+}
+
+@keyframes winPop {
+  0% {
+    transform: scale(0.4) rotate(-8deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.win-emoji {
+  font-size: 4rem;
+  animation: wiggle 1s ease-in-out infinite;
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+.win-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--red);
+  text-shadow: 3px 3px 0 var(--yellow);
+  margin: 12px 0 10px;
+}
+
+.win-msg {
+  font-size: 1.1rem;
+  color: #444;
+  font-weight: 600;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.win-stars {
+  font-size: 2rem;
+  letter-spacing: 8px;
+  margin-bottom: 22px;
+}
+
+.win-replay-btn {
+  background: linear-gradient(135deg, #4caf50, #2e9c32);
+  color: white;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 14px 36px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-family: var(--font-main);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(76, 175, 80, 0.4);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.win-replay-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(76, 175, 80, 0.5);
+}
+.win-replay-btn:active {
+  transform: translateY(1px);
+}
+
+
+
+
+/* =========================
+   HTML DROP BOXES
+========================= */
+
+.svg-wrapper{
+  position: relative;
+}
+
+/* DROP BOX STYLE */
+.html-dropzone{
+  position: absolute;
+  bottom: 30px;
+
+  width: 150px;
+  height: 52px;
+
+  background: rgba(255,255,255,0.88);
+  border: 3px dashed #ffd93d;
+  border-radius: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Baloo 2", cursive;
+  font-size: 15px;
+  font-weight: 700;
+  color: #b7b7b7;
+
+  z-index: 50;
+}
+
+/* =========================
+   8 DROP BOX POSITIONS
+========================= */
+
+/* DAY SIDE */
+
+/* 1 - Warm air rises */
+.html-dropzone:nth-of-type(1){
+  left: 90px;
+  top: 160px;
+}
+
+/* 2 - Sea breeze */
+.html-dropzone:nth-of-type(2){
+  left: 500px;
+  top: 200px;
+}
+
+/* 3 - Warm land */
+.html-dropzone:nth-of-type(3){
+  left: 90px;
+  top: 430px;
+}
+
+/* 4 - Cool water */
+.html-dropzone:nth-of-type(4){
+  left: 590px;
+  top: 430px;
+}
+
+/* 5 - Cool air sinks */
+.html-dropzone:nth-of-type(5){
+  left: 370px;
+  top: 18px;
+}
+
+/* ---------- NIGHT SIDE ---------- */
+
+/* 5 */
+.html-dropzone:nth-of-type(6){
+  left: 950px;
+  top: 180px;
+}
+
+/* 6 */
+.html-dropzone:nth-of-type(7){
+  left: 1440px;
+  top: 170px;
+}
+
+/* 7 */
+.html-dropzone:nth-of-type(8){
+  left: 1050px;
+  top: 430px;
+}
+
+/* 8 */
+.html-dropzone:nth-of-type(9){
+  left: 1450px;
+  top: 430px;
+}
+
+.html-dropzone:nth-of-type(10){
+  left: 1210px;
+  top: 18px;
+}
+
+
+/* hide Drop here text after correct answer */
+.html-dropzone.correct{
+  color: transparent;
+}
+
+/* make placed answer box clean */
+.drag-item.locked{
+  white-space: nowrap;
+  min-width: 150px;
+  text-align: center;
+}
+
+
+
+/* hide drop text when answer is placed */
+.html-dropzone.correct{
+  color: transparent !important;
+}
+
+/* make placed reusable copy fully visible */
+.placed-copy{
+  opacity: 1 !important;
+  background: linear-gradient(135deg, #e8fff0, #c8ffd8) !important;
+  color: #1a6b2a !important;
+  border: 3.5px solid #4caf50 !important;
+  white-space: nowrap;
+  min-width: 170px;
+  text-align: center;
+  z-index: 999 !important;
+}
+
+/* placed answer should perfectly fit inside drop box */
+.drag-item.locked,
+.placed-copy{
+  width: 150px !important;
+  height: 52px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  margin: 0 !important;
+  padding: 0 12px !important;
+
+  border-radius: 16px !important;
+
+  z-index: 9999 !important;
+}
+
+
+/* keep top tray height fixed so board will not move */
+.options-tray{
+  min-height: 95px;
+  align-items: center;
+}
+
+
+/* reusable placed answers should not shift */
+.placed-copy{
+  position: fixed !important;
+  width: 150px !important;
+  height: 52px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.options-tray{
+  min-height: 95px;
+  align-items: center;
+}
+
+
+
+
+
+
+
+
+.game-win-card{
+  width: 560px;
+  max-width: 92%;
+  padding: 95px 45px 55px;
+
+  border-radius: 60px;
+
+  background: #526c9f;
+
+  border: 12px solid #8bd8ef;
+
+  box-shadow:
+    inset 0 0 0 5px #b7ecff,
+    0 25px 60px rgba(0,0,0,0.35);
+
+  text-align: center;
+
+  position: relative;
+
+  animation: winPop 0.45s ease;
+}
+
+.win-badge{
+  position: absolute;
+
+  top: -55px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 310px;
+
+  padding: 22px 20px;
+
+  background: #ffbd2e;
+
+  border-radius: 12px 12px 35px 35px;
+
+  color: white;
+
+  font-size: 2.4rem;
+  font-weight: 900;
+
+  letter-spacing: 2px;
+
+  text-shadow: 4px 4px 0 #222;
+
+  box-shadow: 0 6px 0 #d28b00;
+}
+
+.win-stars-custom{
+  display: flex;
+
+  justify-content: center;
+
+  gap: 28px;
+
+  margin-bottom: 24px;
+}
+
+.win-stars-custom span{
+  font-size: 8rem;
+
+  color: #ffe85c;
+
+  text-shadow:
+    0 5px 0 #f59e0b,
+    0 8px 12px rgba(0,0,0,0.25);
+}
+
+.win-title-custom{
+  color: white;
+
+  font-size: 2rem;
+
+  font-weight: 900;
+
+  letter-spacing: 1px;
+
+  margin-bottom: 18px;
+}
+
+.win-msg-custom{
+  color: white;
+
+  font-size: 1.55rem;
+
+  font-weight: 800;
+
+  margin-bottom: 42px;
+}
+
+.win-replay-btn-custom{
+  background: #ef3b3b;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 30px;
+
+  padding: 18px 50px;
+
+  font-size: 1.7rem;
+
+  font-weight: 900;
+
+  font-family: var(--font-main);
+
+  cursor: pointer;
+
+  box-shadow:
+    0 7px 0 #9b1111,
+    0 12px 20px rgba(0,0,0,0.25);
+
+  text-shadow: 3px 3px 0 #8b1111;
+
+  transition: 0.2s;
+}
+
+.win-replay-btn-custom:hover{
+  transform: translateY(-3px);
+}
+
+.win-replay-btn-custom:active{
+  transform: translateY(4px);
+
+  box-shadow:
+    0 3px 0 #9b1111,
+    0 8px 15px rgba(0,0,0,0.25);
+}
+
+@keyframes winPop{
+
+  0%{
+    transform: scale(0.7);
+    opacity: 0;
+  }
+
+  100%{
+    transform: scale(1);
+    opacity: 1;
+  }
+
+}
+
+/* ==========================
+   GAME SCREEN SHRINK
+========================== */
+
+.game-screen{
+
+    width:1700px;
+
+    margin:auto;
+
+    transform-origin:top center;
+
+}
+
+/* tablet */
+@media (max-width:1700px){
+
+.game-screen{
+
+    transform:
+      scale(calc(100vw / 1700));
+
+    width:1700px;
+
+}
+
+body{
+
+    overflow:auto;
+
+}
+
+}
+
+/* portrait phones */
+@media (orientation:portrait){
+
+.game-screen{
+
+    transform:
+      scale(
+        min(
+          calc(100vw / 1700),
+          calc(100vh / 1100)
+        )
+      );
+
+}
+
+}
+
+/* ====================
+   ROTATE SCREEN
+==================== */
+
+.rotate-screen{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#2d2540;
+
+    color:white;
+
+    z-index:999999;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.rotate-box{
+
+    text-align:center;
+
+}
+
+.rotate-box h2{
+
+    margin-top:20px;
+
+    font-size:2rem;
+
+}
+
+.rotate-box p{
+
+    margin-top:10px;
+
+    font-size:1.2rem;
+
+}
+
+/* tablets + phones portrait */
+
+@media screen and (orientation:portrait){
+
+    .rotate-screen{
+
+        display:flex;
+
+    }
+
+    .game-screen{
+
+        display:none;
+
+    }
+
+}
+
+/* landscape */
+
+@media screen and (orientation:landscape){
+
+    .rotate-screen{
+
+        display:none;
+
+    }
+
+    .game-screen{
+
+        display:block;
+
+    }
+
+}
+
+
+/* =========================
+   SCORE BAR RIGHT SIDE
+========================= */
+
+.game-screen{
+  position: relative;
+}
+
+.score-bar{
+  position: absolute;
+  top: 90px;
+  right: 15px;
+
+  padding: 0;
+  z-index: 1000;
+
+  justify-content: flex-end;
+}
+
+.score-pill,
+.reset-btn{
+  font-size: 0.95rem;
+  padding: 7px 14px;
+}
+
+
+
+
+/* =========================
+   START SCREEN
+========================= */
+
+.start-screen{
+
+  position: fixed;
+
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      rgba(0,0,0,0.35),
+      rgba(0,0,0,0.35)
+    );
+
+  backdrop-filter: blur(10px);
+
+  z-index: 999999;
+}
+
+
+.question-screen{
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0,0,0,0.35);
+
+  backdrop-filter: blur(10px);
+}
+
+.hidden-screen{
+  display: none !important;
+}
+
+
+.start-card{
+
+  width: 750px;
+  max-width: 92%;
+
+  padding: 60px 50px;
+
+  border-radius: 40px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.95),
+      rgba(245,255,252,0.95)
+    );
+
+  border: 5px solid #ffd93d;
+
+  text-align: center;
+
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.25);
+}
+
+.start-title{
+
+  font-size: 4rem;
+
+  font-weight: 900;
+
+  color: #e84040;
+
+  text-shadow:
+    4px 4px 0 #ffd93d;
+
+  margin-bottom: 24px;
+  line-height: 1.1;
+}
+
+.start-desc{
+
+  font-size: 1.4rem;
+
+  font-weight: 700;
+
+  line-height: 1.6;
+
+  color: #2c5f2e;
+
+  margin-bottom: 45px;
+}
+
+.start-btn{
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff9800,
+      #ff6b35
+    );
+
+  color: white;
+
+  border: none;
+
+  border-radius: 50px;
+
+  padding: 18px 55px;
+
+  font-size: 1.5rem;
+
+  font-weight: 900;
+
+  font-family: var(--font-main);
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 25px rgba(255,140,0,0.35);
+
+  transition: 0.2s;
+}
+
+.start-btn:hover{
+
+  transform: translateY(-4px) scale(1.05);
+
+}
+
+
+
+.question-card{
+
+  width: 650px;
+  max-width: 92%;
+
+  padding: 60px 45px;
+
+  border-radius: 40px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.96),
+      rgba(245,255,252,0.96)
+    );
+
+  border: 5px solid #ffd93d;
+
+  text-align: center;
+
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.25);
+}
+
+.question-title{
+
+  font-size: 3rem;
+
+  font-weight: 900;
+
+  color: #e84040;
+
+  text-shadow:
+    4px 4px 0 #ffd93d;
+
+  margin-bottom: 25px;
+}
+
+.question-text{
+
+  font-size: 1.8rem;
+
+  font-weight: 700;
+
+  line-height: 1.6;
+
+  color: #2c5f2e;
+
+  margin-bottom: 40px;
+}
+
+
+
+
+/* =========================
+   TITLE DROPZONE
+========================= */
+
+.title-dropzone{
+
+  width: 230px !important;
+  height: 82px !important;
+
+  border-radius: 26px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,179,0,0.15),
+      rgba(255,123,0,0.12)
+    );
+
+  border: 4px dashed #ffb300;
+
+  box-shadow:
+    0 10px 22px rgba(255,140,0,0.18);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding-top: 8px;
+}
+
+/* TITLE LABEL */
+.title-dropzone::after{
+
+  content: 'TITLE';
+
+  position: absolute;
+
+  top: -16px;
+  right: 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffb300,
+      #ff7b00
+    );
+
+  color: white;
+
+  font-size: 0.72rem;
+
+  font-weight: 900;
+
+  padding: 5px 12px;
+
+  border-radius: 30px;
+
+  letter-spacing: 1px;
+
+  box-shadow:
+    0 4px 10px rgba(255,140,0,0.25);
+}
+
+/* PLACED ITEM */
+.title-dropzone .placed-copy{
+
+  transform: scale(1.08);
+
+  margin-top: 2px;
+}
+
+
+
+/* =========================
+   TITLE BOX FINAL FIX
+========================= */
+
+/* BEFORE correct */
+.dropzone[data-answer="sea-breeze"],
+.dropzone[data-answer="land-breeze"]{
+  width: 230px !important;
+  height: 82px !important;
+  border: 4px dashed #ffb300 !important;
+  border-radius: 26px !important;
+  background: rgba(255,179,0,0.15) !important;
+}
+
+/* HIDE dotted box after correct */
+.dropzone[data-answer="sea-breeze"].correct,
+.dropzone[data-answer="land-breeze"].correct{
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* HIDE TITLE badge after correct */
+.dropzone[data-answer="sea-breeze"].correct::after,
+.dropzone[data-answer="land-breeze"].correct::after{
+  display: none !important;
+  content: none !important;
+}
+
+/* TITLE answer color after placed */
+.drag-item.locked[data-name="sea-breeze"],
+.drag-item.locked[data-name="land-breeze"],
+.placed-copy[data-name="sea-breeze"],
+.placed-copy[data-name="land-breeze"]{
+  background: linear-gradient(135deg, #ffb300, #ff7b00) !important;
+  border: 4px solid #fff4b0 !important;
+  color: white !important;
+  box-shadow:
+    0 8px 18px rgba(255,140,0,0.35),
+    inset 0 2px 0 rgba(255,255,255,0.35) !important;
+}
+
+
+#question-box:hover{
+
+  transform: scale(1.02);
+
+  box-shadow:
+    0 8px 20px rgba(255,255,255,0.25);
+
+}

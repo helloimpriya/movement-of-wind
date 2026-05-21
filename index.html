@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Friends – Match the Sounds!</title>
+  <link rel="stylesheet" href="style.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;700;900&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+<!-- =========================
+     START SCREEN
+========================= -->
+
+<div class="start-screen" id="start-screen">
+
+  <div class="start-card">
+
+    <h1 class="start-title">
+      Movement of Wind
+    </h1>
+
+    <button class="start-btn" id="start-btn">
+      START GAME
+    </button>
+
+  </div>
+
+</div>
+
+
+<div class="question-screen hidden-screen" id="question-screen">
+
+  <div class="question-card">
+
+    <h2 class="question-title">
+      Question
+    </h2>
+
+    <p class="question-text">
+      Look at the image. Identify and label the process of sea breeze and land breeze!
+    </p>
+
+    <button class="start-btn" id="question-next-btn">
+      NEXT
+    </button>
+
+  </div>
+
+</div>
+
+
+
+  <div class="rotate-screen" id="rotate-screen">
+
+    <div class="rotate-box">
+      🔄
+
+      <h2>Please rotate your device</h2>
+
+      <p>This game is best played in landscape mode.</p>
+    </div>
+
+  </div>
+  <div class="game-screen hidden-screen" id="game-screen">
+    <!-- ===== HEADER ===== -->
+    <header class="game-header">
+      <div class="header-stars"></div>
+      <h1 class="game-title">Movement of Wind</h1>
+      <p class="game-subtitle" id="question-box">Look at the image. identify and lable the process of sea breeze and land breeze!</p>
+      <div class="header-stars"></div>
+    </header>
+
+    <!-- ===== SCORE BAR ===== -->
+    <div class="score-bar">
+      <div class="score-pill">
+        <span class="score-icon">🏆</span>
+        <span id="score-display">Score: 0</span>
+      </div>
+      <div class="score-pill">
+        <span class="score-icon">✅</span>
+        <span id="correct-display">0 / 8</span>
+      </div>
+      <button class="reset-btn" id="reset-btn">🔄 Replay</button>
+    </div>
+
+    <!-- ===== DRAG OPTIONS (TOP TRAY) ===== -->
+    <section class="options-tray" id="options-tray">
+
+      <div class="drag-item" data-name="warm-water">
+        Warm water
+      </div>
+
+      <div class="drag-item" data-name="sea-breeze">
+        Sea breeze
+      </div>
+
+      <div class="drag-item" data-name="cool-land">
+        Cool land
+      </div>
+
+      <div class="drag-item" data-name="cool-water">
+        Cool water
+      </div>
+
+      <div class="drag-item" data-name="warm-air-rises">
+        Warm air rises
+      </div>
+
+      <div class="drag-item" data-name="warm-land">
+        Warm land
+      </div>
+
+      <div class="drag-item" data-name="land-breeze">
+        Land breeze
+      </div>
+
+      <div class="drag-item" data-name="cool-air-sinks">
+        Cool air sinks
+      </div>
+
+    </section>
+    <!-- ===== GAME BOARD ===== -->
+    <div class="board-scale">
+      <main class="game-board" id="game-board">
+
+        <div class="svg-wrapper">
+
+          <!-- DAY IMAGE -->
+          <img src="image/Day.svg" alt="Day Wind Diagram" class="main-svg">
+
+          <!-- NIGHT IMAGE -->
+          <img src="image/Night.svg" alt="Night Wind Diagram" class="main-svg">
+
+          <!-- DROP BOXES -->
+          <!-- DROP BOXES -->
+
+          <!-- DAY SIDE -->
+
+          <!-- Warm air rises -->
+          <div class="dropzone html-dropzone" data-answer="warm-air-rises">
+            Drop here!
+          </div>
+
+          <!-- Sea breeze -->
+          <div class="dropzone html-dropzone" data-answer="cool-air-sinks">
+            Drop here!
+          </div>
+
+          <!-- Warm land -->
+          <div class="dropzone html-dropzone" data-answer="warm-land">
+            Drop here!
+          </div>
+
+          <!-- Cool water -->
+          <div class="dropzone html-dropzone" data-answer="cool-water">
+            Drop here!
+          </div>
+
+          <!-- Cool air sinks -->
+          <div class="dropzone html-dropzone title-dropzone" data-answer="sea-breeze">
+            Drop here!
+          </div>
+
+          <!-- NIGHT LEFT -->
+          <div class="dropzone html-dropzone" data-answer="cool-air-sinks">
+            Drop here!
+          </div>
+
+          <!-- NIGHT RIGHT TOP -->
+          <div class="dropzone html-dropzone" data-answer="warm-air-rises">
+            Drop here!
+          </div>
+
+          <!-- NIGHT LEFT BOTTOM -->
+          <div class="dropzone html-dropzone" data-answer="cool-land">
+            Drop here!
+          </div>
+
+          <!-- NIGHT RIGHT BOTTOM -->
+          <div class="dropzone html-dropzone" data-answer="warm-water">
+            Drop here!
+          </div>
+
+          <!-- NIGHT TOP CENTER -->
+          <div class="dropzone html-dropzone title-dropzone" data-answer="land-breeze">
+            Drop here!
+          </div>
+      </main>
+    </div>
+
+    <!-- ===== WIN MODAL ===== -->
+    <div class="win-overlay" id="win-overlay" aria-live="polite" aria-hidden="true">
+
+      <div class="win-card game-win-card">
+
+        <div class="win-badge">
+          YOU WIN
+        </div>
+
+        <div class="win-stars-custom">
+          <span>★</span>
+          <span>★</span>
+          <span>★</span>
+        </div>
+
+        <h2 class="win-title-custom">
+          CONGRATULATIONS
+        </h2>
+
+        <p class="win-msg-custom">
+          You matched all the option correctly!
+        </p>
+
+        <button class="win-replay-btn-custom" id="win-replay-btn">
+
+          RESTART
+
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
